@@ -1,33 +1,46 @@
 @startuml
 
-''left to right direction
+left to right direction
 
-:Diportista: as d
-:Ormeggiatore: as o
-:Direttore Porto: as dp
-:Socio del Circolo: as sc
+:Diportista: as DI
+:Socio del circolo: as SC
+:Ormeggiatore: as OR
+:Direttore del porto: as DP
+:Servizio email: as EM
 
-'' confini del sistema
-rectangle Porto {
-    (Effetuare pagamento) as pay
-    usecase po as "
-        Prenotare ormeggio
-        --
-        E.P.: se alta stagione
-    "
+rectangle "Porto turistico" {
+  usecase "Consulta disponibilita posti" as CD
 
-    (Calcolare supplemento alta stagione) as sas
-    (Prenotare ormeggio giornaliero) as pog
-    (Prenotare ormeggio settimanale) as pos
+  usecase PO as "Prenota ormeggio
+  --
+  E.P.: se alta stagione"
+
+  usecase "Prenota ormeggio giornaliero" as POG
+  usecase "Prenota ormeggio settimanale" as POS
+  usecase "Applica supplemento alta stagione" as SUP
+  usecase "Effettua pagamento" as PA
+  usecase "Registra movimento" as RM
+  usecase "Invia conferma" as IC
+  usecase "Prenota gru di alaggio" as GR
+  usecase "Registra arrivo imbarcazione" as RA
+  usecase "Gestisci tariffe e disponibilita" as GT
+  usecase "Consulta incassi" as CI
+  usecase "Consulta registro movimenti" as CR
 }
+DI -- CD
+DI -- PO
+SC -- GR
+OR -- RA
+DP -- GT
+DP -- CI
+DP -- CR
+POG --|> PO
+POS --|> PO
+SUP ..> PO : <<extend>>
+PO ..> PA : <<include>>
+PA ..> RM : <<include>>
+PO ..> IC : <<include>>
+EM -- IC
 
-''CTRL+D = duplica linea
-
-d -- po
-po ..> pay : <<include>>
-po <|-- pos
-po <|-- pog
-
-po <.. sas : <<extend>>
-
+SC --|> DI
 @enduml
